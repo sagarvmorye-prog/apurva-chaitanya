@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Apurva and Chaitanya//Engagement//EN
+BEGIN:VEVENT
+UID:apurva-chaitanya-engagement-20270216
+DTSTAMP:20261226T000000Z
+DTSTART:20270216T103000Z
+SUMMARY:Apurva & Chaitanya's engagement
+DESCRIPTION:4 PM onwards
+LOCATION:The Light Cloud\, Next to Ram Mandir Bus Stop\, Narle Pada\, Yeoor\, Thane (West) - 400606
+END:VEVENT
+END:VCALENDAR
