@@ -29,17 +29,24 @@ small{display:block;font-size:19px;color:var(--acc);margin:6px 0 2px}
 .when{font-size:min(27px,6.6vw);line-height:1.35;color:var(--name);white-space:nowrap}
 .count{display:flex;justify-content:center;gap:0;margin-top:28px}.count div{width:min(74px,19vw);padding:2px 0}.count div+div{border-left:1px solid var(--line)}.count b{display:block;font:400 32px/1.1 Bd;color:var(--name)}.count span{font-size:16px;color:var(--acc)}
 .pic{width:100vw;max-width:600px;margin:0 -34px;display:block;height:auto;-webkit-mask:linear-gradient(transparent,#000 24%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 24%,#000 78%,transparent) intersect,linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.hands{height:250svh;padding:0;z-index:2;display:block;margin-top:-6svh}.hands>div{position:sticky;top:0;height:100svh;max-width:none;overflow:hidden;display:grid;place-items:center}
+.stk{position:relative;width:min(124vw,640px,118svh);aspect-ratio:1232/1600;left:0;flex:none;justify-self:center;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.stk img{position:absolute;inset:0;width:100%;height:100%;will-change:transform}.hands .w{display:grid;justify-content:center;width:100%;overflow:hidden}
+@media(min-width:520px){.hands .w{width:min(640px,118svh);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
 .v{font-size:min(44px,11.4vw);line-height:1.1;color:var(--name);font-weight:400}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;margin:6px 4px;border-radius:26px;background:var(--pill);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:18px;text-decoration:none;white-space:nowrap}
 .end{padding-top:150px;padding-bottom:26svh}.end .mono{width:min(68vw,330px)}
 .end p{font-size:min(25px,6.2vw);line-height:1.38;margin-top:40px;color:var(--name)}.end .h{color:var(--acc);font-size:23px;margin-top:20px}
 #cover{position:fixed;inset:0;z-index:9;width:100%;height:100%;border:0;background:none;cursor:pointer;overflow:hidden;font:inherit;color:var(--ink)}
 .c{position:absolute;top:-1%;height:102%;width:50.1%;background:url(cl.jpg) 100% 50%/cover;transition:transform 3.4s cubic-bezier(.55,.02,.2,1);box-shadow:0 0 40px rgba(60,38,18,.45)}.l{left:0;transform-origin:0 0}.r{right:0;transform-origin:100% 0;background-image:url(cr.jpg);background-position-x:0}
-#cover em{position:absolute;left:50%;bottom:max(6svh,30px);font-style:normal;transform:translateX(-50%);background:var(--pill);border:1px solid var(--line);border-radius:26px;padding:11px 26px;font-size:19px;white-space:nowrap;box-shadow:0 6px 24px rgba(70,45,20,.18);transition:opacity .5s}
+#cover{--s:min(66vw,310px,46svh)}
+.k{background:none!important;position:absolute;top:-1%;height:102%;width:50%;transition:transform 3.4s cubic-bezier(.55,.02,.2,1)}.k.l{left:0}.k.r{right:0}.k:before{content:"";position:absolute;top:calc(44% - var(--s)/2);width:calc(var(--s)/2);height:var(--s);background:url(seal.webp) 0 0/var(--s) var(--s)}.k.l:before{right:-.6px;width:calc(var(--s)/2 + .6px)}.k.r:before{left:0;background-position:100% 0}
+#cover:before{content:"";position:absolute;z-index:1;left:calc(50% - var(--s)/2);top:calc(43.88% - var(--s)/2);width:var(--s);height:var(--s);background:url(seal.webp) 0 0/100% 100%}#cover.open:before{display:none}
+#cover em{position:absolute;left:50%;top:calc(44% + var(--s)/2 + 18px);font-style:normal;transform:translateX(-50%);background:var(--pill);border:1px solid var(--line);border-radius:26px;padding:11px 26px;font-size:19px;white-space:nowrap;box-shadow:0 6px 24px rgba(70,45,20,.18);transition:opacity .5s}
 .open .l{transform:translateX(-104%) scaleX(.72) skewX(2deg)}.open .r{transform:translateX(104%) scaleX(.72) skewX(-2deg)}.open em{opacity:0}
 #snd{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;background:var(--pill);border:1px solid var(--line);color:inherit;z-index:4;display:flex;align-items:center;justify-content:center;cursor:pointer}#snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#snd.off .w{display:none}#snd:not(.off) .x{display:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}#cover:focus-visible{outline:none}#cover:focus-visible em{outline:2px solid var(--acc);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.c{transition:none}}
+@media(prefers-reduced-motion:reduce){.c,.k{transition:none}}
 </style></head><body class="shut">
 <main>
 <section class="hero"><div class="mono" id="m1" role="img" aria-label="AC monogram, embroidered in gold thread"></div>
@@ -48,7 +55,8 @@ small{display:block;font-size:19px;color:var(--acc);margin:6px 0 2px}
 <div class="k1" id="k1"></div>
 <h2 class="n">Chaitanya</h2><p class="par"><small>Son of</small>Sangeeta Mahendra Sapkal<br>&amp; Mahendra Parbatrao Sapkal</p>
 <p style="margin:46px -16px 0;font-size:min(20px,5.3vw)">request the pleasure of your company<br>as they get engaged</p></section>
-<section style="padding:30px 34px 0"><img class="pic" src="rings.jpg" width="1080" height="1280" alt="Two diamond rings on beige velvet with gold embroidered leaves and pearls"></section>
+<section class="hands" id="hands"><div><div class="w"><div class="stk" role="img" aria-label="He slides a diamond ring onto her finger, and their hands rest together"><img src="h1.jpg" alt=""><img id="rg" src="ring.webp" alt=""><img id="hs" src="his.webp" alt=""><img id="h2" src="h2.jpg" alt=""></div></div></div></section>
+<section style="padding:0 34px 0"><img class="pic" src="rings.jpg" width="1080" height="1280" alt="Two diamond rings on beige velvet with gold embroidered leaves and pearls"></section>
 <section style="padding-top:50px"><div class="dt" id="k2"><b>16</b><b>Feb</b></div>
 <p class="when" style="margin-top:20px">Tuesday, 16 February 2027<br>4 PM onwards</p>
 <div class="count" id="count"><div><b>0</b><span>days</span></div><div><b>0</b><span>hours</span></div><div><b>0</b><span>mins</span></div><div><b>0</b><span>secs</span></div></div></section>
@@ -60,7 +68,7 @@ small{display:block;font-size:19px;color:var(--acc);margin:6px 0 2px}
 <div id="sew" aria-hidden="true"><i id="tip"></i></div>
 </main>
 <button id="snd" aria-label="Music on or off"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-<button id="cover" aria-label="Tap to open the invitation"><span class="c l"></span><span class="c r"></span><em>Tap to open</em></button>
+<button id="cover" aria-label="Tap to open the invitation"><span class="c l"></span><span class="c r"></span><span class="k l"></span><span class="k r"></span><em>Tap to open</em></button>
 <audio id="mus" src="music.mp3" loop preload="auto"></audio>
 <script>
 // One gold thread, sewn stitch by stitch as the guest scrolls: monogram, infinity, date, monogram.
@@ -114,11 +122,15 @@ function lay(){const W=main.clientWidth,H=main.offsetHeight,m=main.getBoundingCl
  need=[];let mx=0;st.forEach((s,i)=>{const p=s[5]+5,o=Math.max(0,Math.floor((s[1]-p)/TILE)),b=Math.min(tiles.length-1,Math.floor((s[1]+p)/TILE));s.t=[];for(let j=o;j<=b;j++){s.t.push(tiles[j]);tiles[j].i.push(i)}mx=Math.max(mx,s[1]);need.push(mx)});
  cur=0;const n=calm?st.length:frac*st.length|0;sewTo(n);cur=n}
 function goal(){if(!started)return 0;if(scrollY+innerHeight>document.documentElement.scrollHeight-40)return st.length;const y=scrollY+innerHeight*.8;let a=0,b=need.length;while(a<b){const c=a+b>>1;need[c]<=y?a=c+1:b=c}return a}
-let last=0,idle=0;function tick(T){const dt=Math.min(.05,(T-last)/1000||0);last=T;requestAnimationFrame(tick);if(calm||!st.length)return;const g=goal(),d=g-cur;
+// the ring goes onto her finger as the guest scrolls, then his hand settles under hers
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},hd=$('#hands');let hk=0;
+function hands(force){const b=hd.getBoundingClientRect();if(!force&&(b.top>innerHeight||b.bottom<0))return;const g=calm?1:Math.min(1,Math.max(0,(innerHeight*.35-b.top)/(b.height-innerHeight*.75)));hk=force?g:hk+(g-hk)*.12;
+ const z=$('.stk').offsetWidth/1232,ro=170*(1-ss(.08,.5,hk)),hx=130*ss(.54,.72,hk),f=ss(.68,.84,hk);$('#rg').style.transform=`translate(${-.555*ro*z}px,${.832*ro*z}px)`;$('#hs').style.transform=`translate(${(-.555*ro-.9627*hx)*z}px,${(.832*ro+.2707*hx)*z}px)`;$('#h2').style.opacity=f}
+let last=0,idle=0;function tick(T){const dt=Math.min(.05,(T-last)/1000||0);last=T;requestAnimationFrame(tick);hands();if(calm||!st.length)return;const g=goal(),d=g-cur;
  if(Math.abs(d)<1){if((idle+=dt)>.35)tip.style.opacity=0;return}idle=0;
  const sp=Math.max(620,Math.min(Math.abs(d)*2.6,9000)),v=scrollY<40&&d>0?Math.min(sp,760):sp,n=d>0?Math.min(g,cur+v*dt):Math.max(g,cur-v*1.6*dt);sewTo(n);cur=n;
  const s=st[Math.min(st.length-1,cur|0)];tip.style.transform=`translate(${s[0]}px,${s[1]}px) scale(${.85+.25*Math.sin(T/90)}) rotate(${T/40%360}deg)`;tip.style.opacity=d>0?1:0}
-let lw=0,lh=0,tm;const re=()=>{const w=main.clientWidth,h=main.offsetHeight;if(w!=lw||Math.abs(h-lh)>1){lw=w;lh=h;lay()}};
+let lw=0,lh=0,tm;const re=()=>{const w=main.clientWidth,h=main.offsetHeight;if(w!=lw||Math.abs(h-lh)>1){lw=w;lh=h;lay();hands(1)}};
 document.fonts.ready.then(()=>{re();new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(re,120)}).observe(main);requestAnimationFrame(tick)});
 const mus=$('#mus'),snd=$('#snd');mus.volume=.8;
 $('#cover').onclick=()=>{const c=$('#cover');if(c.className)return;c.className='open';scrollTo(0,0);document.body.classList.remove('shut');mus.play().catch(()=>snd.classList.add('off'));setTimeout(()=>started=true,calm?0:1500);setTimeout(()=>c.remove(),calm?50:3300)};
